@@ -1,3 +1,7 @@
+import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { once } from 'node:events'
+import { createServer } from 'node:http'
 import { promises as fs } from 'fs'
 import { createRequire } from 'module'
 import os from 'os'
@@ -30,6 +34,53 @@ async function fixture(files: Record<string, string>) {
 afterEach(async () => {
   asar.uncacheAll()
   await Promise.all(tempRoots.splice(0).map(root => fs.rm(root, { recursive: true, force: true })))
+})
+
+describe('transitive dependency compatibility', () => {
+  it('keeps selector queries working in the Markdown language service HTML parser', () => {
+    const markdown = createRequire(require.resolve('vscode-markdown-languageservice'))
+    const { parse } = markdown('node-html-parser') as typeof import('node-html-parser')
+    const doc = parse('<p><a href="#intro">Intro</a><a href="guide.md">Guide</a></p>')
+    expect(doc.querySelector('p > a[href^="#"]')?.text).toBe('Intro')
+    expect(doc.querySelectorAll('a[href]').map(link => link.text)).toEqual(['Intro', 'Guide'])
+  })
+
+  it('installs streamed headers with the node-gyp used by Electron rebuild', async () => {
+    // A local --tarball would bypass the streaming path that changed in tar 8.
+    const builder = createRequire(require.resolve('app-builder-lib'))
+    const rebuild = createRequire(require.resolve('@electron/rebuild'))
+    const tar = builder('tar') as typeof import('tar')
+    const root = await fixture({ 'include/node/node.h': 'header' })
+    const version = process.versions.node
+    const archive = `node-v${version}-headers.tar.gz`
+    const file = path.join(root, archive)
+    await tar.create({ cwd: root, prefix: `node-v${version}`, portable: true, gzip: true, file }, ['include'])
+    const files = new Map([
+      [archive, await fs.readFile(file)],
+      ['win-x64/node.lib', Buffer.from('library')],
+    ])
+    const checksums = Array.from(files, ([name, bytes]) =>
+      `${createHash('sha256').update(bytes).digest('hex')}  ${name}\n`)
+    files.set('SHASUMS256.txt', Buffer.from(checksums.join('')))
+    const server = createServer((req, res) => {
+      const bytes = files.get(req.url?.slice(`/v${version}/`.length) ?? '')
+      res.writeHead(bytes ? 200 : 404).end(bytes)
+    })
+    server.listen(0, '127.0.0.1')
+    try {
+      await once(server, 'listening')
+      const address = server.address()
+      if (!address || typeof address === 'string') throw new Error('Missing local fixture port')
+      const cache = path.join(root, 'cache')
+      await promisify(execFile)(process.execPath, [
+        rebuild.resolve('node-gyp/bin/node-gyp.js'), 'install', `--target=${version}`, '--arch=x64',
+        `--devdir=${cache}`, `--dist-url=http://127.0.0.1:${address.port}`, '--noproxy=127.0.0.1',
+      ])
+      expect(await fs.readFile(path.join(cache, version, 'include/node/node.h'), 'utf8')).toBe('header')
+    } finally {
+      server.close()
+    }
+  })
 })
 
 describe('packaging with the patched minimatch dependency', () => {

@@ -37,24 +37,33 @@ overrides:
   fast-uri@>=3.0.0 <3.1.9: ^3.1.9
   '@xmldom/xmldom@>=0.8.0 <0.8.15': ^0.8.15
   browserslist@<4.28.7: ^4.28.7
-  hono@<4.13.11: ^4.13.11
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  # css-select 7 同时支持已修复的 css-what 8 和 domutils 4。
+  node-html-parser>css-select@5: ^7.0.0
+  domutils@>=4.0.0 <4.1.0: ^4.1.0
+  hono@<4.13.26: ^4.13.26
   '@hono/node-server@<2.1.3': ^2.1.3
-  ip-address@<=10.7.0: ^10.7.3
+  ip-address@<10.7.4: ^10.7.4
   js-yaml@>=4.0.0 <4.3.2: ^4.3.2
   qs@<6.16.1: ^6.16.1
   # GHSA-g3hv-75wg-m249；下方补丁适配旧打包依赖的导入、Matcher 与 Windows 路径。
-  minimatch@<11.0.1: ^11.0.4
-  tar@<7.5.22: ^7.5.22
+  minimatch@<11.0.8: ^11.0.8
+  semver@>=5.0.0 <5.7.3: ^5.7.3
+  semver@>=6.0.0 <6.3.2: ^6.3.2
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  # node-gyp 12 下载头文件时依赖 tar 7 的可写流接口，13.2 起适配 tar 8。
+  '@electron/rebuild>node-gyp@12': ^13.2.0
+  tar@<8.0.2: ^8.0.2
   undici@<6.29.1: ^6.29.1
   undici@>=7.0.0 <7.30.1: ^7.30.1
   dompurify@<3.4.13: ^3.4.13
   sharp@<0.35.5: ^0.35.5
-  protobufjs@<7.6.3: ^7.6.3
+  protobufjs@<7.6.6: ^7.6.6
   shell-quote@<1.12.0: ^1.12.0
   proxy-addr@<2.0.8: ^2.0.8
   source-map-js@<1.2.2: ^1.2.2
   http-cache-semantics@<4.3.0: ^4.3.0
-  postcss-selector-parser@<7.1.6: ^7.1.6
+  postcss-selector-parser@<7.1.8: ^7.1.8
   katex@<0.19.0: ^0.19.0
   global-agent@<4.1.3: ^4.1.3
   '@modelcontextprotocol/sdk@<1.32.1': ^1.32.1
