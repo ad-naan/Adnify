@@ -32,6 +32,18 @@ Adnify brings code editing, AI execution, asset generation, and browser verifica
 
 ---
 
+## 🤝 Sponsors
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Danew AI logo" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  High-quality AI model APIs at low prices.
+</p>
+
+> **Please note**<br />
+> danew.ai is an optional third-party service. Review its current pricing and privacy policy before use. Keep secret keys and sensitive code out of your prompts.
+
+---
 
 ### 🏆 Hall of Fame: Supporters Wall
 

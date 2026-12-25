@@ -14,6 +14,17 @@ Adnify는 코드 편집, AI 실행, 에셋 생성, 브라우저 검증을 하나
 
 ![Adnify 실행 화면](images/main.gif)
 
+## 🤝 후원사
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Danew AI 로고" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  고품질 AI 모델을 API로 저렴하게 이용하세요.
+</p>
+
+> **이용 시 주의사항**<br />
+> danew.ai는 선택적으로 이용할 수 있는 외부 서비스입니다. 이용 전에 최신 요금과 개인정보 처리방침을 확인하세요. 프롬프트에 비밀 키나 기밀 코드를 포함하지 마세요.
+
 ## 주요 기능
 
 - **Agent Mode**: 질문, 코드 조사, 파일 편집, 명령 실행과 검증을 같은 작업에서 수행합니다. 권한 관리, 변경 비교, 체크포인트로 작업을 검토할 수 있습니다.

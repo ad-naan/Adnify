@@ -30,6 +30,20 @@ Adnify 将代码编辑、AI 执行、素材生成和浏览器验证放进同一�
 </div>
 
 ---
+
+## 🤝 赞助商
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Danew AI 标志" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  以实惠的价格使用高质量 AI 模型 API。
+</p>
+
+> **注意事项**<br />
+> danew.ai 是可选的第三方服务。使用前请查看其最新价格和隐私政策。请勿在提示词中粘贴密钥或敏感代码。
+
+---
+
 ### 🏆 荣誉奖杯：鸣谢墙
 
 > "Adnify 的每一行代码，都有大家投喂的能量注入！" ⚡️

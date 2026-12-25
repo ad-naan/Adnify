@@ -14,6 +14,17 @@ Adnify は、コード編集、AI による実行、素材生成、ブラウザ�
 
 ![Adnify の操作画面](images/main.gif)
 
+## 🤝 スポンサー
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Danew AI のロゴ" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  高品質な AI モデルの API を低価格で利用できます。
+</p>
+
+> **ご利用上の注意**<br />
+> danew.ai は外部サービスで、利用は任意です。ご利用前に最新の料金とプライバシーポリシーをご確認ください。プロンプトには秘密鍵や機密性の高いコードを含めないでください。
+
 ## 主な機能
 
 - **Agent Mode**：質問、コード調査、ファイル編集、コマンド実行、検証を同じタスクで行えます。権限管理、差分表示、チェックポイントにより変更を確認できます。

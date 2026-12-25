@@ -14,6 +14,17 @@ Adnify vereint Codebearbeitung, KI-Ausführung, Mediengenerierung und Browserpr�
 
 ![Adnify in Aktion](images/main.gif)
 
+## 🤝 Sponsoren
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Logo von Danew AI" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  Hochwertige KI-Modelle per API zu günstigen Preisen.
+</p>
+
+> **Hinweis**<br />
+> danew.ai ist ein optionaler Dienst eines Drittanbieters. Prüfe vor der Nutzung die aktuellen Preise und Datenschutzbestimmungen. Sende keine geheimen Schlüssel oder vertraulichen Code in deinen Prompts.
+
 ## Wichtigste Funktionen
 
 - **Agent Mode**: Stelle Fragen, untersuche Code, bearbeite Dateien, führe Befehle aus und prüfe Ergebnisse innerhalb einer Aufgabe. Berechtigungen, Änderungsansichten und Checkpoints machen Änderungen nachvollziehbar.

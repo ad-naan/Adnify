@@ -14,6 +14,17 @@ Adnify reúne edición de código, ejecución con IA, generación de recursos y 
 
 ![Demostración de Adnify](images/main.gif)
 
+## 🤝 Patrocinadores
+
+<p align="center">
+  <a href="https://danew.ai"><img src="images/danew.png" alt="Logotipo de Danew AI" width="72" /></a><br />
+  <strong><a href="https://danew.ai">danew.ai</a></strong><br />
+  Accede a modelos de IA de alta calidad mediante API a precios bajos.
+</p>
+
+> **Aviso**<br />
+> danew.ai es un servicio opcional de terceros. Consulta las tarifas vigentes y la política de privacidad antes de usarlo. Evita incluir claves secretas o código confidencial en tus mensajes.
+
 ## Funciones principales
 
 - **Agent Mode**: pregunta, investiga el código, edita archivos, ejecuta comandos y verifica resultados en una misma tarea. Los permisos, las diferencias y los puntos de control permiten revisar los cambios.
