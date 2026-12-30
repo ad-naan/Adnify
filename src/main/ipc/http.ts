@@ -222,13 +222,18 @@ interface WebSearchResult {
 }
 
 // 搜索 API 配置缓存
+const DEFAULT_GOOGLE_CSE_BASE_URL = 'https://www.googleapis.com/customsearch/v1'
 let cachedGoogleApiKey: string | null = null
 let cachedGoogleCx: string | null = null
+let cachedGoogleBaseUrl: string | null = null
 
 // 设置 Google PSE API 配置
-export function setGoogleSearchConfig(apiKey: string, cx: string) {
+export function setGoogleSearchConfig(apiKey: string, cx: string, baseUrl?: string) {
     cachedGoogleApiKey = apiKey
     cachedGoogleCx = cx
+    if (typeof baseUrl === 'string') {
+        cachedGoogleBaseUrl = baseUrl.trim() || null
+    }
     logger.ipc.info('[HTTP] Google PSE configured')
 }
 
@@ -236,6 +241,7 @@ async function webSearch(query: string, maxResults = 5, timeout?: number): Promi
     // 优先使用 Google PSE（如果配置了）
     const googleApiKey = cachedGoogleApiKey || process.env.GOOGLE_API_KEY || ''
     const googleCx = cachedGoogleCx || process.env.GOOGLE_CX || ''
+    const googleBaseUrl = cachedGoogleBaseUrl || process.env.GOOGLE_CSE_BASE_URL || DEFAULT_GOOGLE_CSE_BASE_URL
 
     // 分配超时时间：Google 占 40%，DDG 占 60%（作为回退通常需要更久）
     const totalTimeout = timeout || 30000
@@ -244,7 +250,7 @@ async function webSearch(query: string, maxResults = 5, timeout?: number): Promi
 
     if (googleApiKey && googleCx) {
         try {
-            const result = await searchWithGoogle(query, googleApiKey, googleCx, maxResults, googleTimeout)
+            const result = await searchWithGoogle(query, googleApiKey, googleCx, maxResults, googleTimeout, googleBaseUrl)
             if (result.success && result.results && result.results.length > 0) {
                 return result
             }
@@ -280,10 +286,18 @@ async function webSearch(query: string, maxResults = 5, timeout?: number): Promi
 }
 
 // Google Programmable Search Engine API
-async function searchWithGoogle(query: string, apiKey: string, cx: string, maxResults: number, timeout = 15000): Promise<WebSearchResult> {
+async function searchWithGoogle(
+    query: string,
+    apiKey: string,
+    cx: string,
+    maxResults: number,
+    timeout = 15000,
+    baseUrl = DEFAULT_GOOGLE_CSE_BASE_URL
+): Promise<WebSearchResult> {
     try {
         const encodedQuery = encodeURIComponent(query)
-        const url = `https://www.googleapis.com/customsearch/v1?key=${apiKey}&cx=${cx}&q=${encodedQuery}&num=${Math.min(maxResults, 10)}`
+        const normalizedBase = (baseUrl || DEFAULT_GOOGLE_CSE_BASE_URL).trim().replace(/\/+$/, '') || DEFAULT_GOOGLE_CSE_BASE_URL
+        const url = `${normalizedBase}?key=${encodeURIComponent(apiKey)}&cx=${encodeURIComponent(cx)}&q=${encodedQuery}&num=${Math.min(maxResults, 10)}`
 
         const controller = new AbortController()
         const id = setTimeout(() => controller.abort(), timeout)
